@@ -475,5 +475,6 @@ async def zalo_webhook(request: Request, background_tasks: BackgroundTasks):
         raise HTTPException(status_code=401, detail="Invalid secret token")
 
     payload = await request.json()
+    print("ZALO_WEBHOOK_DATA:", payload, flush=True)
     background_tasks.add_task(handle_incoming_event, payload)
     return {"ok": True}
